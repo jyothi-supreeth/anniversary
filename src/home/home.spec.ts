@@ -21,9 +21,11 @@ describe('Home', () => {
 
   it('should show the anniversary celebration instead of a countdown', () => {
     const compiled = fixture.nativeElement as HTMLElement;
+    const anniversaryCount = new Date().getFullYear() - 2023;
 
-    expect(compiled.querySelector('#celebration-title')?.textContent).toContain('Four years of choosing');
-    expect(compiled.querySelector('.anniversary-number')?.textContent).toBe('04');
+    expect(compiled.querySelector('#celebration-title')?.textContent).toContain(`${anniversaryCount} years of choosing`);
+    expect(compiled.querySelector('.anniversary-number')?.textContent).toBe(String(anniversaryCount).padStart(2, '0'));
+    expect(compiled.querySelector('.anniversary-date')?.textContent).toContain(String(new Date().getFullYear()));
     expect(compiled.querySelector('.countdown')).toBeNull();
   });
 

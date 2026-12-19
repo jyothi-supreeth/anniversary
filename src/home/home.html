@@ -12,11 +12,11 @@
 
   <section class="hero" id="home" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-line"></span> JANUARY 16, 2027 <span class="eyebrow-line"></span></p>
-      <p class="anniversary-label">our fourth wedding anniversary</p>
-      <h1 id="hero-title">Four years.<br />Still <span>my favourite</span><br />yes.</h1>
+      <p class="eyebrow"><span class="eyebrow-line"></span> JANUARY 16, {{ anniversaryYear }} <span class="eyebrow-line"></span></p>
+      <p class="anniversary-label">our {{ anniversaryOrdinal }} wedding anniversary</p>
+      <h2 id="hero-title">{{ anniversaryCount }} years.<br />Still <span>my favourite</span><br />yes.</h2>
       <p class="hero-description">
-        Four years ago, I got to call you my husband. Every day since has been
+        Since 2023, I’ve called you my husband. Every day since has been
         another reason I’d choose you all over again.
       </p>
       <a class="primary-link" href="#celebration">
@@ -45,16 +45,16 @@
   <section class="celebration-section" id="celebration" aria-labelledby="celebration-title">
     <div class="section-heading">
       <p class="eyebrow">A MILESTONE WORTH CELEBRATING</p>
-      <h2 id="celebration-title">Four years of choosing <span>each other.</span></h2>
+      <h2 id="celebration-title">{{ anniversaryCount }} years of choosing <span>each other.</span></h2>
       <p class="celebration-copy">
-        Happy fourth wedding anniversary. Four years married, one favourite person,
+        Happy {{ anniversaryOrdinal }} wedding anniversary. {{ anniversaryCount }} years married, one favourite person,
         and a lifetime of little moments still to come.
       </p>
     </div>
-    <div class="anniversary-mark" aria-label="Four years married, January 16, 2027">
-      <span class="anniversary-number">04</span>
+    <div class="anniversary-mark" [attr.aria-label]="anniversaryCount + ' years married, January 16, ' + anniversaryYear">
+      <span class="anniversary-number">{{ anniversaryNumber }}</span>
       <span class="anniversary-years">years married</span>
-      <span class="anniversary-date"><span aria-hidden="true">♥</span> 16 · 01 · 2027 <span aria-hidden="true">♥</span></span>
+      <span class="anniversary-date"><span aria-hidden="true">♥</span> 16 · 01 · {{ anniversaryYear }} <span aria-hidden="true">♥</span></span>
     </div>
   </section>
 
@@ -99,17 +99,17 @@
       <article class="letter" id="love-letter">
         <p class="letter-salutation">To my darling Supreeth,</p>
         <p>
-          Happy fourth anniversary to the person who makes ordinary days feel
+          Happy {{ anniversaryOrdinal }} anniversary to the person who makes ordinary days feel
           like my favourite place to be. Thank you for the laughter, the little
           moments, the steady love, and for being wonderfully, perfectly you.
         </p>
         <p>
-          From our home in India to all the places you have shown me—Maldives,
+          From our home in India to all the places you have shown me Maldives,
           Switzerland, Germany, Belgium, France, Thailand, Singapore, and
-          Taiwan—every adventure is a favourite because I get to share it with you.
+          Taiwan, every adventure is a favourite because I get to share it with you.
         </p>
         <p>
-          Four years of being your wife, and my heart is still finding new ways
+          {{ anniversaryCount }} years of being your wife, and my heart is still finding new ways
           to love you. Whatever the next chapter brings, I want to read it
           beside you, hand in hand.
         </p>
@@ -121,6 +121,6 @@
   <footer class="page-footer">
     <span>made with all my love</span>
     <span aria-hidden="true">♥</span>
-    <span>january 16, 2027</span>
+    <span>january 16, {{ anniversaryYear }}</span>
   </footer>
 </main>
